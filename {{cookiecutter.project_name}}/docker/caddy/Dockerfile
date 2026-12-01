@@ -1,4 +1,4 @@
-FROM caddy:2.11.8-builder AS builder
+FROM caddy:2.11.9-builder AS builder
 
 # Add rate_limit plugin
 RUN xcaddy build --with github.com/mholt/caddy-ratelimit
