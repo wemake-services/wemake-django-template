@@ -62,14 +62,37 @@
 - `server/urls.py` - `django` [urls definition](https://docs.djangoproject.com/en/6.1/topics/http/urls/)
 - `server/wsgi.py` - `django` [wsgi definition](https://en.wikipedia.org/wiki/Web_Server_Gateway_Interface)
 - `server/asgi.py` - `django` [asgi definition](https://en.wikipedia.org/wiki/Asynchronous_Server_Gateway_Interface)
+- `server/implemented.py` - composition root: builds the `punq`
+  dependency injection container with Django settings, repositories,
+  mappers, and use cases
+- `server/common/` - shared utilities that must not import from apps:
+  `di.py` provides the `HasContainer` mixin to resolve dependencies,
+  `django/` holds shared `django` templates
+  (`robots.txt`, `security.txt`, `humans.txt`)
 - `server/apps/` - place to put all your apps into
 - `server/apps/main` - `django` application, used as an example,
-  could be removed
+  could be removed. It shows the layered structure every app should follow:
+  - `api/` - HTTP layer: `django-modern-rest` routers and controllers
+  - `logic/` - pure business logic: constants, value objects,
+    and `usecases/`
+  - `infra/` - data access: repositories and model-to-DTO mappers
+  - `models.py` - ORM models
+
+  Layers may only import from the layers below: `api` → `infra` →
+  `models` → `logic`. The full contract (`urls`, `admin`, and
+  `views` are also layers) lives in `.importlinter` and is enforced
+  by `import-linter`, which also keeps apps independent and forbids
+  `common` from importing apps
 - `server/settings` - settings defined with `django-split-settings`,
   see this [tutorial](https://medium.com/wemake-services/managing-djangos-settings-e2b7f496120d)
-  for more information
-- `server/templates` - external folder for `django` templates,
-  used for simple files as `robots.txt` and so on
+  for more information:
+  - `components/` - settings split by feature: `common.py`,
+    `api.py` (`django-modern-rest` and CORS), `csp.py`
+    (Content Security Policy), `caches.py`, and `logging.py`
+  - `environments/` - per-environment overrides: `development.py`,
+    `production.py`, and `local.py.template` for personal tweaks
+
+  See [Django](django.md) for how components and environments work
 
 ### docker
 

@@ -200,19 +200,46 @@ and teardown for local development</p></li>
 </section>
 <section id="server">
 <h3>server<a class="headerlink" href="#server" title="Link to this heading">#</a></h3>
-<ul class="simple">
+<ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">server/__init__.py</span></code> - package definition, empty file</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">server/urls.py</span></code> - <code class="docutils literal notranslate"><span class="pre">django</span></code> <a class="reference external" href="https://docs.djangoproject.com/en/6.1/topics/http/urls/">urls definition</a></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">server/wsgi.py</span></code> - <code class="docutils literal notranslate"><span class="pre">django</span></code> <a class="reference external" href="https://en.wikipedia.org/wiki/Web_Server_Gateway_Interface">wsgi definition</a></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">server/asgi.py</span></code> - <code class="docutils literal notranslate"><span class="pre">django</span></code> <a class="reference external" href="https://en.wikipedia.org/wiki/Asynchronous_Server_Gateway_Interface">asgi definition</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">server/implemented.py</span></code> - composition root: builds the <code class="docutils literal notranslate"><span class="pre">punq</span></code>
+dependency injection container with Django settings, repositories,
+mappers, and use cases</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">server/common/</span></code> - shared utilities that must not import from apps:
+<code class="docutils literal notranslate"><span class="pre">di.py</span></code> provides the <code class="docutils literal notranslate"><span class="pre">HasContainer</span></code> mixin to resolve dependencies,
+<code class="docutils literal notranslate"><span class="pre">django/</span></code> holds shared <code class="docutils literal notranslate"><span class="pre">django</span></code> templates
+(<code class="docutils literal notranslate"><span class="pre">robots.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">security.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">humans.txt</span></code>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">server/apps/</span></code> - place to put all your apps into</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">server/apps/main</span></code> - <code class="docutils literal notranslate"><span class="pre">django</span></code> application, used as an example,
-could be removed</p></li>
+could be removed. It shows the layered structure every app should follow:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">api/</span></code> - HTTP layer: <code class="docutils literal notranslate"><span class="pre">django-modern-rest</span></code> routers and controllers</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">logic/</span></code> - pure business logic: constants, value objects,
+and <code class="docutils literal notranslate"><span class="pre">usecases/</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">infra/</span></code> - data access: repositories and model-to-DTO mappers</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">models.py</span></code> - ORM models</p></li>
+</ul>
+<p>Layers may only import from the layers below: <code class="docutils literal notranslate"><span class="pre">api</span></code> → <code class="docutils literal notranslate"><span class="pre">infra</span></code> →
+<code class="docutils literal notranslate"><span class="pre">models</span></code> → <code class="docutils literal notranslate"><span class="pre">logic</span></code>. The full contract (<code class="docutils literal notranslate"><span class="pre">urls</span></code>, <code class="docutils literal notranslate"><span class="pre">admin</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">views</span></code> are also layers) lives in <code class="docutils literal notranslate"><span class="pre">.importlinter</span></code> and is enforced
+by <code class="docutils literal notranslate"><span class="pre">import-linter</span></code>, which also keeps apps independent and forbids
+<code class="docutils literal notranslate"><span class="pre">common</span></code> from importing apps</p>
+</li>
 <li><p><code class="docutils literal notranslate"><span class="pre">server/settings</span></code> - settings defined with <code class="docutils literal notranslate"><span class="pre">django-split-settings</span></code>,
 see this <a class="reference external" href="https://medium.com/wemake-services/managing-djangos-settings-e2b7f496120d">tutorial</a>
-for more information</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">server/templates</span></code> - external folder for <code class="docutils literal notranslate"><span class="pre">django</span></code> templates,
-used for simple files as <code class="docutils literal notranslate"><span class="pre">robots.txt</span></code> and so on</p></li>
+for more information:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">components/</span></code> - settings split by feature: <code class="docutils literal notranslate"><span class="pre">common.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">api.py</span></code> (<code class="docutils literal notranslate"><span class="pre">django-modern-rest</span></code> and CORS), <code class="docutils literal notranslate"><span class="pre">csp.py</span></code>
+(Content Security Policy), <code class="docutils literal notranslate"><span class="pre">caches.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">logging.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">environments/</span></code> - per-environment overrides: <code class="docutils literal notranslate"><span class="pre">development.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">production.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">local.py.template</span></code> for personal tweaks</p></li>
+</ul>
+<p>See <a class="reference internal" href="django.html#django"><span class="std std-ref">Django</span></a> for how components and environments work</p>
+</li>
 </ul>
 </section>
 <section id="docker">
