@@ -24,7 +24,7 @@ mirror-github-build:
   stage: build
   image: python:3.14.8
   variables:
-    POETRY_VERSION: '2.5.1'
+    POETRY_VERSION: '2.5.3'
   before_script:
     # Installing poetry:
     - curl -sSL 'https://install.python-poetry.org' | python -
