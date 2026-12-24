@@ -35,7 +35,7 @@ ruff = "^0.17"
 docker-image-size-limit = "^2.2"
 django-upgrade = "^1.33"
 
-mypy = "^2.4"
+mypy = "^2.5"
 
 pytest = "^9.2"
 pytest-randomly = "^5.1"
