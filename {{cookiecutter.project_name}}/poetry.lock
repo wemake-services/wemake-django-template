@@ -134,7 +134,7 @@ files = [
 ]
 
 [package.dependencies]
-cffi = {version = ">=1.0.1", markers = "python_version < \"3.14\""}
+cffi = {version = ">=2", markers = "python_version >= \"3.14\""}
 
 [[package]]
 name = "asgiref"
@@ -2707,7 +2707,7 @@ files = [
 ]
 
 [package.dependencies]
-anyio = {version = ">=4.9", markers = "python_version < \"3.14\""}
+anyio = {version = ">=4.10", markers = "python_version >= \"3.14\""}
 httpx2 = ">=2.10.0"
 jsonschema = ">=4.20.0"
 mcp-types = "2.3.0"
@@ -2718,7 +2718,7 @@ python-dotenv = {version = ">=1.0.0", optional = true, markers = "extra == \"cli
 python-multipart = ">=0.0.9"
 pywin32 = {version = ">=311", markers = "sys_platform == \"win32\""}
 sse-starlette = ">=3.0.0"
-starlette = {version = ">=0.27", markers = "python_version < \"3.14\""}
+starlette = {version = ">=0.48.0", markers = "python_version >= \"3.14\""}
 typer = {version = ">=0.16.0", optional = true, markers = "extra == \"cli\""}
 typing-extensions = ">=4.13.0"
 typing-inspection = ">=0.4.1"
@@ -3145,6 +3145,23 @@ files = [
 
 [package.dependencies]
 typing-extensions = ">=4.5.0"
+
+[[package]]
+name = "orm-lens"
+version = "1.19.0"
+description = "Static analysis + MCP server for Django and SQLAlchemy models. ER diagrams, N+1, migration risk for Django migrations and Alembic, blast radius and schema drift for CI, terminals and AI agents. No DB, no app boot. Free and MIT."
+optional = false
+python-versions = ">=3.9"
+groups = ["docs"]
+files = [
+    {file = "orm_lens-1.19.0-py3-none-any.whl", hash = "sha256:ed1b748210134ff58e60feb9af8e897f1ff0e5661c6f07b04c0207bfef73e22d"},
+    {file = "orm_lens-1.19.0.tar.gz", hash = "sha256:14fda5eef6756721283ac50ca4ce4b036c4a397600ae15e440be8344bc1cfdb2"},
+]
+
+[package.extras]
+dev = ["build (>=1.2)", "mypy (>=1.10)", "pytest (>=8)", "ruff (>=0.5)", "twine (>=5.1)"]
+full = ["mcp (>=2.0,<3) ; python_version >= \"3.10\""]
+mcp = ["mcp (>=2.0,<3) ; python_version >= \"3.10\""]
 
 [[package]]
 name = "packageurl-python"
@@ -4669,6 +4686,26 @@ files = [
 test = ["flake8", "mypy", "pytest"]
 
 [[package]]
+name = "sphinxcontrib-mermaid"
+version = "2.1.1"
+description = "Mermaid diagrams in your Sphinx-powered docs"
+optional = false
+python-versions = ">=3.10"
+groups = ["docs"]
+files = [
+    {file = "sphinxcontrib_mermaid-2.1.1-py3-none-any.whl", hash = "sha256:3b9ac1a8e0b5154dec3c0acf9b5c54dd9ba58540e416f20858c300814c25648f"},
+    {file = "sphinxcontrib_mermaid-2.1.1.tar.gz", hash = "sha256:f8d7f1b2f0ad69b7ebdd5cbf532fb4ee107893b5373bc2d0e9634089c0b2cfee"},
+]
+
+[package.dependencies]
+jinja2 = "*"
+pyyaml = "*"
+sphinx = "*"
+
+[package.extras]
+test = ["defusedxml", "myst-parser", "pytest", "ruff", "sphinx"]
+
+[[package]]
 name = "sphinxcontrib-qthelp"
 version = "2.0.0"
 description = "sphinxcontrib-qthelp is a sphinx extension which outputs QtHelp documents"
@@ -5263,4 +5300,4 @@ dev = ["doc8", "flake8", "flake8-import-order", "rstcheck[sphinx]", "ruff", "sph
 [metadata]
 lock-version = "2.1"
 python-versions = "==3.14.8"
-content-hash = "e8ac83e53c0797be3c6a78da57493335d547616c51999af21fcb09f2fca55cbc"
+content-hash = "ab19f4602c49effaa667f4d7e4df6f5f5d16c09c3a7f2b229786f83a606b0bbf"

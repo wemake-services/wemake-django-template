@@ -73,6 +73,12 @@ There are multiple processes that you need to get familiar with:
 
 .. toctree::
    :maxdepth: 2
+   :caption: Project:
+
+   pages/project/schema.rst
+
+.. toctree::
+   :maxdepth: 2
    :caption: Quality assurance:
 
    pages/template/documentation.rst
