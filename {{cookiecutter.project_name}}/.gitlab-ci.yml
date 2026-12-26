@@ -94,6 +94,34 @@ test-caddy:
       - docker/docker-compose.prod.yml
       - .gitlab-ci.yml
 
+# Building documentation, because docs are a part of the project
+# and must be checked for build errors alongside the code:
+test-docs:
+  stage: test
+  image: python:3.14.8
+  interruptible: true
+  timeout: 10m
+  variables:
+    POETRY_VERSION: '2.5.3'
+  before_script:
+    # Making sure we are in the right directory, does nothing by default:
+    - pwd && echo "$CI_PROJECT_DIR" && cd "$CI_PROJECT_DIR"
+    # Docs build boots `django`, so we need a local config file:
+    - cp config/.env.template config/.env
+    # Installing `poetry`:
+    - curl -sSL 'https://install.python-poetry.org' | python -
+    - export PATH="$HOME/.local/bin:$PATH"
+    # Installing only the deps required to build docs:
+    - poetry sync --only=main --only=docs
+  script:
+    - poetry run make -C docs html
+  only:
+    - merge_requests
+  artifacts:
+    name: documentation
+    expire_in: 1 week
+    paths:
+      - docs/_build/html
 
 # Release scripts
 # ===============
