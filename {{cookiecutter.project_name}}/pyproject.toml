@@ -86,6 +86,8 @@ sphinx-autodoc-typehints = "^3.12"
 myst-parser = "^5.0"
 shibuya = "^2026.7"
 sphinx-llm-friendly = "^0.7"
+sphinxcontrib-mermaid = "^2.0"
+orm-lens = "^1.19"
 
 
 [tool.ruff]

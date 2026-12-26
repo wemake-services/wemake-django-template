@@ -15,6 +15,8 @@ We are using ``sphinx`` as a documentation builder.
 We use ``sphinx.ext.napoleon`` to write
 pretty docstrings inside the source code.
 We also use ``sphinx_autodoc_typehints`` to inject type annotations into docs.
+We use `sphinxcontrib-mermaid <https://github.com/mgaitan/sphinxcontrib-mermaid>`_
+to render diagrams.
 
 We use ``pyproject.toml`` as the source of truth for our deps.
 All docs-related packages are stored under ``docs`` extra.
@@ -60,6 +62,16 @@ the main file for the application.
 And ``pages/project/index.rst`` is the main file for the whole project.
 
 
+Model schema
+~~~~~~~~~~~~
+
+:doc:`/pages/project/schema` shows a diagram of all models in ``server/``.
+We use `orm-lens <https://github.com/FROWNINGdev/orm-lens>`_
+(previously known as ``django-orm-lens``) to generate it from the source code
+each time the docs are built, both locally and in CI.
+The result is stored in ``docs/_build``, do not commit it.
+
+
 How to contribute
 -----------------
 
@@ -73,7 +85,6 @@ Useful plugins
 Some ``sphinx`` plugins are not included, since they are very specific.
 However, they are very useful:
 
-- `sphinxcontrib-mermaid <https://github.com/mgaitan/sphinxcontrib-mermaid>`_ - sphinx plugin to create general flowcharts, sequence and gantt diagrams
 - `sphinxcontrib-plantuml <https://github.com/sphinx-contrib/plantuml/>`_ - sphinx plugin to create UML diagrams
 - `nbsphinx <https://github.com/spatialaudio/nbsphinx>`_ - sphinx plugin to embed ``ipython`` notebooks into your docs
 
