@@ -25,6 +25,9 @@ To install them use:
 
   poetry install --with=docs
 
+Docs are also built on every merge request in GitLab CI,
+see the ``test-docs`` job in ``.gitlab-ci.yml``.
+
 
 Structure
 ---------

@@ -45,8 +45,18 @@ See :ref:`django` on how to use ``dump-env`` and ``gitlab-ci`` together.
 
 Documentation
 -------------
-After each deploy from master branch this documentation compiles into nice looking html page.
-See `gitlab pages info <https://docs.gitlab.com/ee/user/project/pages/>`_.
+
+Docs are a part of the project, so we build them on every merge request
+with the ``test-docs`` job. It installs the ``main`` and ``docs``
+dependency groups and runs ``make -C docs html``,
+the same command you use locally.
+
+``sphinx`` is run with ``-W``, so any warning fails the build.
+This way broken docs are caught alongside broken code.
+The resulting html is attached to the job as an artifact.
+
+You can also publish the docs via
+`gitlab pages <https://docs.gitlab.com/ee/user/project/pages/>`_.
 
 
 Further reading
