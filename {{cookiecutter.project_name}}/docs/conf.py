@@ -19,10 +19,12 @@ import subprocess  # noqa: S404
 import sys
 import tomllib
 from pathlib import Path
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import django
-from sphinx.application import Sphinx
+
+if TYPE_CHECKING:
+    from sphinx.application import Sphinx
 
 # We need `server` to be importable from here:
 _ROOT = Path('..').resolve(strict=True)
