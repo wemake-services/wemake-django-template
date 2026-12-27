@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import cast
 
 import django
+from sphinx.application import Sphinx
 
 # We need `server` to be importable from here:
 _ROOT = Path('..').resolve(strict=True)
@@ -56,7 +57,7 @@ release = version
 # -- Model schema ------------------------------------------------------------
 
 
-def _generate_model_schema() -> None:
+def _generate_model_schema(app: Sphinx) -> None:
     """Render models as a diagram for `pages/project/schema.rst`."""
     # `_build` is ignored by git, so the diagram is never committed:
     schema = _ROOT / 'docs' / '_build' / 'schema.mmd'
@@ -75,7 +76,9 @@ def _generate_model_schema() -> None:
     )
 
 
-_generate_model_schema()
+def setup(app: Sphinx) -> None:
+    """Hook into the build, importing this file must not run anything."""
+    app.connect('builder-inited', _generate_model_schema)
 
 
 # -- General configuration ------------------------------------------------
