@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Documentation - wemake-django-template 0.1.0 documentation</title><link rel="shortcut icon" href="../../_static/favicon-32x32.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="Linters" href="linters.html" /><link rel="prev" title="Django" href="django.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Documentation - wemake-django-template 0.1.0 documentation</title><link rel="shortcut icon" href="../../_static/favicon-32x32.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="Linters" href="linters.html" /><link rel="prev" title="Model schema" href="../project/schema.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=ad592e98" />
@@ -64,6 +64,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l1 _expand"><a class="reference internal" href="development.html">Development</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="django.html">Django</a></li>
 </ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Project:</span></p>
+<ul>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../project/schema.html">Model schema</a></li>
+</ul>
 <p class="caption" role="heading" aria-level="3"><span class="caption-text">Quality assurance:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Documentation</a></li>
@@ -96,6 +100,7 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#dependencies">Dependencies</a></li>
 <li><a class="reference internal" href="#structure">Structure</a><ul>
 <li><a class="reference internal" href="#how-to-structure-project-docs">How to structure project docs</a></li>
+<li><a class="reference internal" href="#model-schema">Model schema</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#how-to-contribute">How to contribute</a></li>
@@ -142,7 +147,9 @@ which defines project success or failure.</p>
 <p>We are using <code class="docutils literal notranslate"><span class="pre">sphinx</span></code> as a documentation builder.
 We use <code class="docutils literal notranslate"><span class="pre">sphinx.ext.napoleon</span></code> to write
 pretty docstrings inside the source code.
-We also use <code class="docutils literal notranslate"><span class="pre">sphinx_autodoc_typehints</span></code> to inject type annotations into docs.</p>
+We also use <code class="docutils literal notranslate"><span class="pre">sphinx_autodoc_typehints</span></code> to inject type annotations into docs.
+We use <a class="reference external" href="https://github.com/mgaitan/sphinxcontrib-mermaid">sphinxcontrib-mermaid</a>
+to render diagrams.</p>
 <p>We use <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> as the source of truth for our deps.
 All docs-related packages are stored under <code class="docutils literal notranslate"><span class="pre">docs</span></code> extra.</p>
 <p>To install them use:</p>
@@ -178,6 +185,14 @@ a file called <code class="docutils literal notranslate"><span class="pre">index
 the main file for the application.</p>
 <p>And <code class="docutils literal notranslate"><span class="pre">pages/project/index.rst</span></code> is the main file for the whole project.</p>
 </section>
+<section id="model-schema">
+<h3>Model schema<a class="headerlink" href="#model-schema" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../project/schema.html"><span class="doc">Model schema</span></a> shows a diagram of all models in <code class="docutils literal notranslate"><span class="pre">server/</span></code>.
+We use <a class="reference external" href="https://github.com/FROWNINGdev/orm-lens">orm-lens</a>
+(previously known as <code class="docutils literal notranslate"><span class="pre">django-orm-lens</span></code>) to generate it from the source code
+each time the docs are built, both locally and in CI.
+The result is stored in <code class="docutils literal notranslate"><span class="pre">docs/_build</span></code>, do not commit it.</p>
+</section>
 </section>
 <section id="how-to-contribute">
 <h2>How to contribute<a class="headerlink" href="#how-to-contribute" title="Link to this heading">#</a></h2>
@@ -189,7 +204,6 @@ However, there are several rules about writing styling.</p>
 <p>Some <code class="docutils literal notranslate"><span class="pre">sphinx</span></code> plugins are not included, since they are very specific.
 However, they are very useful:</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/mgaitan/sphinxcontrib-mermaid">sphinxcontrib-mermaid</a> - sphinx plugin to create general flowcharts, sequence and gantt diagrams</p></li>
 <li><p><a class="reference external" href="https://github.com/sphinx-contrib/plantuml/">sphinxcontrib-plantuml</a> - sphinx plugin to create UML diagrams</p></li>
 <li><p><a class="reference external" href="https://github.com/spatialaudio/nbsphinx">nbsphinx</a> - sphinx plugin to embed <code class="docutils literal notranslate"><span class="pre">ipython</span></code> notebooks into your docs</p></li>
 </ul>
@@ -212,10 +226,10 @@ However, they are very useful:</p>
   </svg>
   <span>Back to top</span>
 </button><div class="navigation flex print:hidden"><div class="navigation-prev">
-    <a href="django.html">
+    <a href="../project/schema.html">
       <i class="i-lucide chevron-left"></i>
       <div class="page-info">
-        <span>Previous</span><div class="title">Django</div></div>
+        <span>Previous</span><div class="title">Model schema</div></div>
     </a>
   </div><div class="navigation-next">
     <a href="linters.html">

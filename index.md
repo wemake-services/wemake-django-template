@@ -58,6 +58,10 @@ There are multiple processes that you need to get familiar with:
 * [Development](pages/template/development.md)
 * [Django](pages/template/django.md)
 
+## Project:
+
+* [Model schema](pages/project/schema.md)
+
 ## Quality assurance:
 
 * [Documentation](pages/template/documentation.md)

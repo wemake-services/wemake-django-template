@@ -21,3 +21,4 @@
 - [Testing](pages/template/testing.md)
 - [Troubleshooting](pages/template/troubleshooting.md)
 - [Upgrading template](pages/template/upgrading-template.md)
+- [Model schema](pages/project/schema.md)
