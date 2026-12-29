@@ -15,12 +15,16 @@
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 
 import os
+import subprocess  # noqa: S404
 import sys
 import tomllib
 from pathlib import Path
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import django
+
+if TYPE_CHECKING:
+    from sphinx.application import Sphinx
 
 # We need `server` to be importable from here:
 _ROOT = Path('..').resolve(strict=True)
@@ -52,6 +56,33 @@ version = pkg_meta['version']
 release = version
 
 
+# -- Model schema ------------------------------------------------------------
+
+
+def _generate_model_schema(app: Sphinx) -> None:
+    """Render models as a diagram for `pages/project/schema.rst`."""
+    # `_build` is ignored by git, so the diagram is never committed:
+    schema = _ROOT / 'docs' / '_build' / 'schema.mmd'
+    models_root = _ROOT / 'server'
+    schema.parent.mkdir(exist_ok=True)
+    subprocess.run(  # noqa: S603
+        [
+            sys.executable,
+            '-m',
+            'orm_lens',
+            'er',
+            f'--path={models_root}',
+            f'--output={schema}',
+        ],
+        check=True,
+    )
+
+
+def setup(app: Sphinx) -> None:
+    """Hook into the build, importing this file must not run anything."""
+    app.connect('builder-inited', _generate_model_schema)
+
+
 # -- General configuration ------------------------------------------------
 
 # Add any Sphinx extension module names here, as strings. They can be
@@ -71,6 +102,8 @@ extensions = [
     # https://github.com/wemake-services/wemake-django-template/issues/159
     'sphinx_autodoc_typehints',
     'sphinx_llm_friendly',
+    # https://github.com/mgaitan/sphinxcontrib-mermaid
+    'sphinxcontrib.mermaid',
 ]
 
 # If true, Sphinx will warn about all references
@@ -119,6 +152,9 @@ html_theme_options = {
     'globaltoc_expand_depth': 1,
     'accent_color': 'green',
 }
+
+# `shibuya` inverts the colors of diagrams in the dark mode on its own:
+mermaid_dark_theme = 'default'
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
