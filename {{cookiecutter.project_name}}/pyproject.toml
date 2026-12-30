@@ -221,8 +221,9 @@ addopts = [
   "--strict-config",
   "--doctest-modules",
   "--fail-on-template-vars",
-  # Block network calls through Python's socket module during tests:
+  # Block network calls but allow Unix sockets required by asyncio:
   "--disable-socket",
+  "--allow-unix-socket",
   # Output:
   "--tb=short",
   # Coverage:
