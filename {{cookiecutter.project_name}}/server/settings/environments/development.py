@@ -6,7 +6,6 @@ SECURITY WARNING: don't run with debug turned on in production!
 
 from __future__ import annotations
 
-import logging
 import socket
 from typing import TYPE_CHECKING
 
@@ -109,12 +108,9 @@ _CSP_DIRECTIVES['img-src'] += ['data:']
 _CSP_DIRECTIVES['connect-src'] += [SELF]
 
 
-# django-cors-headers
-
-CORS_ALLOWED_ORIGINS.extend([
-    'http://localhost',
-    'http://127.0.0.1',
-])
+# Allow HTTP for the development frontend as well.
+CORS_ALLOWED_ORIGINS.append(f'http://{config("FRONTEND_DOMAIN_NAME")}')
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS.copy()
 
 
 # django-zeal
@@ -124,9 +120,8 @@ CORS_ALLOWED_ORIGINS.extend([
 MIDDLEWARE = ('zeal.middleware.zeal_middleware', *MIDDLEWARE)
 
 # Logging N+1 requests:
-ZEAL_RAISE = True  # comment out if you want to allow N+1 requests
+ZEAL_RAISE = True  # set to False to allow N+1 requests
 ZEAL_SHOW_ALL_CALLERS = True
-ZEAL_LOGGER = logging.getLogger('django')
 ZEAL_ALLOWLIST = [
     {'model': 'admin.*'},
 ]

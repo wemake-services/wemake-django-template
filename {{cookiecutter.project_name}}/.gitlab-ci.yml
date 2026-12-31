@@ -37,6 +37,7 @@ variables:
     # Debug information:
     - docker info && docker compose version && git --version
 
+
 # Test scripts
 # ============
 

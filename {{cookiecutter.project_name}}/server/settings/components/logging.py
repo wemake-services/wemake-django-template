@@ -52,14 +52,14 @@ LOGGING = {
     },
     # These loggers are required by our app:
     # - django is required when using `logger.getLogger('django')`
-    # - security is required by `axes`
+    # - axes handles authentication attempt logs
     'loggers': {
         'django': {
             'handlers': ['console'],
             'level': 'INFO',
             'propagate': True,
         },
-        'security': {
+        'axes': {
             'handlers': ['console'],
             'level': 'ERROR',
             'propagate': False,

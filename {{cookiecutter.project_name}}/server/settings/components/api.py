@@ -18,11 +18,12 @@ def _get_project_meta() -> dict[str, str]:  # lying about return type
 # django-modern-rest
 # https://django-modern-rest.readthedocs.io
 
+_PROJECT_META = _get_project_meta()
 DMR_SETTINGS: Any = {
     # Default OpenAPI config:
     Settings.openapi_config: OpenAPIConfig(
-        title='wemake-django-template',
-        version=_get_project_meta()['version'],
+        title=_PROJECT_META['name'],
+        version=_PROJECT_META['version'],
     ),
     # Generate fake examples in OpenAPI:
     Settings.openapi_examples_seed: 1,
@@ -33,8 +34,10 @@ DMR_SETTINGS: Any = {
 # https://github.com/adamchainz/django-cors-headers
 
 CORS_ALLOWED_ORIGINS = [
-    f'https://{config("DOMAIN_NAME")}',
-    f'https://{config("FRONTEND_URL", default="localhost:3000")}',
+    f'https://{config("FRONTEND_DOMAIN_NAME")}',
 ]
+
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS.copy()
+
 CORS_ALLOW_ALL_ORIGINS = False
-CORS_ALLOWED_CREDENTIALS = True
+CORS_ALLOW_CREDENTIALS = True

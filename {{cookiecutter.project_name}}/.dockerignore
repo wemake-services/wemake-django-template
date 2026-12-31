@@ -49,6 +49,9 @@ coverage.xml
 *.mo
 *.pot
 
+# Environment variables
+config/.env
+
 # Django stuff:
 *.log
 
