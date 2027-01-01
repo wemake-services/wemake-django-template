@@ -95,6 +95,22 @@ test-caddy:
       - docker/docker-compose.prod.yml
       - .gitlab-ci.yml
 
+# Building documentation, because docs are a part of the project
+# and must be checked for build errors alongside the code:
+test-docs:
+  stage: test
+  extends: .docker
+  before_script:
+    - *docker-before-script
+    - docker pull "${IMAGE_FULL_NAME}:dev" || true
+    - docker tag "${IMAGE_FULL_NAME}:dev" "${CI_PROJECT_NAME}:dev" || true
+  script:
+    - docker compose --progress=plain build
+      --build-arg BUILDKIT_INLINE_CACHE=1 web
+    - docker compose run --user=root --rm --no-deps web
+      sh -c 'poetry sync --with docs && make -C docs html'
+  only:
+    - merge_requests
 
 # Release scripts
 # ===============
